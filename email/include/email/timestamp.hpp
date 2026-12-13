@@ -91,7 +91,7 @@ template<>
 struct fmt::formatter<email::Timestamp>: formatter<string_view>
 {
   template<typename FormatContext>
-  auto format(const email::Timestamp & ts, FormatContext & ctx)
+  auto format(const email::Timestamp & ts, FormatContext & ctx) const
   {
     return formatter<string_view>::format(ts.to_string(), ctx);
   }

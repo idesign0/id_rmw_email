@@ -22,6 +22,7 @@
 #include <vector>
 
 #include "spdlog/fmt/fmt.h"
+#include "spdlog/fmt/ranges.h"  // fmt::join lives in fmt/ranges.h since fmt 11
 
 #include "email/macros.hpp"
 
@@ -142,7 +143,7 @@ template<>
 struct fmt::formatter<email::EmailRecipients>: formatter<string_view>
 {
   template<typename FormatContext>
-  auto format(const email::EmailRecipients & r, FormatContext & ctx)
+  auto format(const email::EmailRecipients & r, FormatContext & ctx) const
   {
     return formatter<string_view>::format(
       fmt::format(
@@ -159,7 +160,7 @@ template<>
 struct fmt::formatter<email::EmailContent>: formatter<string_view>
 {
   template<typename FormatContext>
-  auto format(const email::EmailContent & c, FormatContext & ctx)
+  auto format(const email::EmailContent & c, FormatContext & ctx) const
   {
     return formatter<string_view>::format(
       fmt::format("Subject: {}\n\n{}\n", c.subject, c.body),
@@ -172,7 +173,7 @@ template<>
 struct fmt::formatter<email::EmailHeaders>: formatter<string_view>
 {
   template<typename FormatContext>
-  auto format(const email::EmailHeaders & h, FormatContext & ctx)
+  auto format(const email::EmailHeaders & h, FormatContext & ctx) const
   {
     // TODO(christophebedard) improve this
     std::string str;
@@ -194,7 +195,7 @@ template<>
 struct fmt::formatter<email::EmailData>: formatter<string_view>
 {
   template<typename FormatContext>
-  auto format(const email::EmailData & d, FormatContext & ctx)
+  auto format(const email::EmailData & d, FormatContext & ctx) const
   {
     return formatter<string_view>::format(
       fmt::format(

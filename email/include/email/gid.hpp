@@ -106,7 +106,7 @@ template<>
 struct fmt::formatter<email::Gid>: formatter<string_view>
 {
   template<typename FormatContext>
-  auto format(const email::Gid & gid, FormatContext & ctx)
+  auto format(const email::Gid & gid, FormatContext & ctx) const
   {
     return formatter<string_view>::format(gid.to_string(), ctx);
   }

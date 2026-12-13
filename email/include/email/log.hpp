@@ -123,7 +123,7 @@ template<>
 struct fmt::formatter<std::filesystem::path>: formatter<string_view>
 {
   template<typename FormatContext>
-  auto format(const std::filesystem::path & p, FormatContext & ctx)
+  auto format(const std::filesystem::path & p, FormatContext & ctx) const
   {
     return formatter<string_view>::format(p.string(), ctx);
   }
@@ -134,7 +134,7 @@ template<>
 struct fmt::formatter<YAML::Node>: formatter<string_view>
 {
   template<typename FormatContext>
-  auto format(const YAML::Node & node, FormatContext & ctx)
+  auto format(const YAML::Node & node, FormatContext & ctx) const
   {
     return formatter<string_view>::format(email::utils::yaml_to_string(node), ctx);
   }
